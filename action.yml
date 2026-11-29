@@ -1,0 +1,85 @@
+name: "TimeCodeSecurity Scanner"
+description: "Zero-install deterministic Python SAST, Reachable SCA, Secrets, Container & IaC scanner with native OASIS SARIF 2.1.0 output."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+  scope:
+    description: "Scan scope: all, python, docker, iac, sca, secrets, or html"
+    required: false
+    default: "all"
+  fail-on-critical:
+    description: "Exit with code 1 on Critical or High findings"
+    required: false
+    default: "true"
+  fail-on:
+    description: "Optional severity gate (e.g., high or critical:0,high:5)"
+    required: false
+    default: ""
+  baseline:
+    description: "Optional baseline JSON path to suppress existing findings"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Output SARIF 2.1.0 file path"
+    required: false
+    default: "timecs.sarif"
+  sbom-file:
+    description: "Optional CycloneDX 1.5 SBOM JSON output path"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install TimeCodeSecurity (compiled binary wheels)
+      shell: bash
+      run: pip install --no-cache-dir "timecs==4.0.0"
+
+    - name: Run TimeCodeSecurity scan
+      shell: bash
+      env:
+        TCS_PATH: ${{ inputs.path }}
+        TCS_SCOPE: ${{ inputs.scope }}
+        TCS_FAIL_CRITICAL: ${{ inputs.fail-on-critical }}
+        TCS_FAIL_ON: ${{ inputs.fail-on }}
+        TCS_BASELINE: ${{ inputs.baseline }}
+        TCS_SARIF: ${{ inputs.sarif-file }}
+        TCS_SBOM: ${{ inputs.sbom-file }}
+      run: |
+        args=(scan "$TCS_PATH" --scope "$TCS_SCOPE" --sarif "$TCS_SARIF")
+        if [[ -n "$TCS_FAIL_ON" ]]; then
+          args+=(--fail-on "$TCS_FAIL_ON")
+        elif [[ "$TCS_FAIL_CRITICAL" == "true" ]]; then
+          args+=(--fail-on-critical)
+        fi
+        if [[ -n "$TCS_BASELINE" ]]; then
+          args+=(--baseline "$TCS_BASELINE")
+        fi
+        if [[ -n "$TCS_SBOM" ]]; then
+          args+=(--sbom "$TCS_SBOM")
+        fi
+        rc=0
+        timecs "${args[@]}" || rc=$?
+        if [[ -z "$TCS_FAIL_ON" && "$TCS_FAIL_CRITICAL" != "true" && "$rc" == "1" ]]; then
+          echo "::notice::TimeCodeSecurity reported findings without fail-on-critical; continuing."
+          rc=0
+        fi
+        exit "$rc"
+
+    - name: Upload SARIF to GitHub Security tab
+      if: always()
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
