@@ -3,6 +3,8 @@
 Offline, zero-config Python security scanner combining **Python SAST**, **Cross-File Taint Analysis**, **Secrets Detection**, and **Reachable SCA** in a single CLI.
 
 
+https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
+
 
 - **Offline & Fast:** Runs locally with no cloud uploads, no telemetry, and no external API calls. You can verify it with your internet turned off.
 - **Cross-File Taint Tracking:** Traces untrusted inputs across functions, modules, and frameworks (FastAPI, Django, Flask) with step-by-step proof paths.
