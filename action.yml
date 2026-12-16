@@ -44,7 +44,7 @@ runs:
 
     - name: Install TimeCodeSecurity (compiled binary wheels)
       shell: bash
-      run:run: pip install --no-cache-dir "timecs==5.0.4"
+      run:run: pip install --no-cache-dir "timecs==5.1.0"
 
     - name: Run TimeCodeSecurity scan
       shell: bash
