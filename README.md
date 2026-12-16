@@ -30,7 +30,7 @@ Add this step to your .github/workflows/security.yml:
 
 YAML
 - uses: actions/checkout@v4
-- uses: kushigaur3103-svg/timecs-action@v5.0.4
+- uses: kushigaur3103-svg/timecs-action@v5.1.0
   with:
     path: .
 Real-World Proof & Low Noise
