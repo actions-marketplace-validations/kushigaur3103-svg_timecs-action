@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: kushigaur3103-svg/timecs-action@v4.0.0
+      - uses: kushigaur3103-svg/timecs-action@v5.1.0
         with:
           path: "."
           fail-on-critical: "false"
