@@ -47,4 +47,4 @@ Privacy & Distribution Note
 The core analysis engine is distributed as compiled Cython binary wheels on PyPI for IP protection. It runs strictly offline on your local machine or CI runner, so your source code never leaves your environment.
 
 Feedback & Issues
-Found a false positive, missed pattern, or bug? Open an issue in this repository with the CWE ID and a minimal code snippet.
+Found a false positive, missed pattern, or bug? Open an issue in this repository with the CWE ID and a minimal code snippet.  
