@@ -83,3 +83,6 @@ runs:
       uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: ${{ inputs.sarif-file }} 
+        branding:
+  icon: "shield"
+  color: "blue"
