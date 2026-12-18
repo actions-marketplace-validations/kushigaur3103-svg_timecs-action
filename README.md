@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
 Install from PyPI:
 
 ```bash
-pip install timecs==5.2.0
+pip install timecs==5.2.1
 Upgrade to the latest release:
 
 Bash
@@ -35,7 +35,7 @@ Add this step to your .github/workflows/security.yml:
 
 YAML
 - uses: actions/checkout@v4
-- uses: kushigaur3103-svg/timecs-action@v5.2.0
+- uses: kushigaur3103-svg/timecs-action@v5.2.1
   with:
     path: .
 Real-World Proof & Low Noise
