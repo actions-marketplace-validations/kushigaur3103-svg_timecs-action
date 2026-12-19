@@ -1,14 +1,13 @@
 # TimeCodeSecurity (`timecs`)
 
-Offline, zero-config Python security scanner combining **Python SAST**, **Cross-File Taint Analysis**, **Secrets Detection**, and **Reachable SCA** in a single CLI.
-
+Offline, zero-config Python security scanner combining **Python SAST**, **Cross-File Taint Analysis**, **Secrets Detection**, **Reachable SCA**, and **Container/IaC checks** in a single CLI.
 
 https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
 
-
-- **Offline & Fast:** Runs locally with no cloud uploads, no telemetry, and no external API calls. You can verify it with your internet turned off.
+- **Offline & Fast:** `timecs scan` runs strictly locally with no cloud uploads, no telemetry, and no external API calls. You can verify it with your internet turned off.
 - **Cross-File Taint Tracking:** Traces untrusted inputs across functions, modules, and frameworks (FastAPI, Django, Flask) with step-by-step proof paths.
-- **Reachable SCA:** Flags vulnerable dependencies in `pyproject.toml` and `requirements.txt` that are actually imported in production code.
+- **Reachable SCA:** Flags vulnerable dependencies in `pyproject.toml`, `requirements.txt`, `poetry.lock`, and `uv.lock` that are actually imported in production code.
+- **Opt-In Local CVE Sync:** Run `timecs update-db` whenever you want to refresh the local offline PyPI OSV advisory cache (~1.7 MB).
 - **CI-Ready Outputs:** Supports terminal tables, JSON, CycloneDX SBOM, and native OASIS SARIF 2.1.0 for the GitHub Security tab.
 
 ## Install & Run
@@ -16,35 +15,63 @@ https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
 Install from PyPI:
 
 ```bash
-pip install timecs==5.2.1
+pip install timecs
+```
+
 Upgrade to the latest release:
 
-Bash
+```bash
 pip install -U timecs
+```
+
 Run a scan on your repository:
 
-Bash
+```bash
 timecs scan .
+```
+
+Optional: sync the latest offline PyPI OSV advisory cache or run full audit mode:
+
+```bash
+timecs update-db
+timecs scan --all .
+```
+
 Export SARIF or JSON output:
 
-Bash
-timecs scan . --format sarif -o results.sarif
-timecs scan . --format json -o results.json
-GitHub Action (5-Line Setup)
-Add this step to your .github/workflows/security.yml:
+```bash
+timecs scan . --format sarif --output results.sarif
+timecs scan . --format json --output results.json
+```
 
-YAML
+Read the built-in CLI guide anytime in your terminal:
+
+```bash
+timecs guide
+```
+
+Full documentation and flags: [INSTRUCTIONS_OF_TIMECS.md](./INSTRUCTIONS_OF_TIMECS.md)
+
+## GitHub Action Setup
+
+Add this to your `.github/workflows/security.yml`:
+
+```yaml
 - uses: actions/checkout@v4
 - uses: kushigaur3103-svg/timecs-action@v5.2.1
   with:
     path: .
-Real-World Proof & Low Noise
-EasyMLOps (zhulei227/EasyMLOps): Detected a hardcoded API key (CWE-798) and an unparameterized SQL query (CWE-89). Both findings were confirmed by the maintainer and fixed in v0.2.21.
+```
 
-False-Positive Hardening: Continuously benchmarked against major open-source Python repos (starlette, pydantic, werkzeug, urllib3, pip, ansible) to keep noise low in real codebases.
+## Real-World Proof & Low Noise
 
-Privacy & Distribution Note
-The core analysis engine is distributed as compiled Cython binary wheels on PyPI for IP protection. It runs strictly offline on your local machine or CI runner, so your source code never leaves your environment.
+- **EasyMLOps (`zhulei227/EasyMLOps`):** Detected a hardcoded API key (`CWE-798`) and an unparameterized SQL query (`CWE-89`). Both findings were confirmed by the maintainer and fixed in `v0.2.21`.
+- **False-Positive Hardening:** Continuously benchmarked against major open-source Python repos (`starlette`, `pydantic`, `werkzeug`, `urllib3`, `pip`, `ansible`) to keep noise low in real codebases.
 
-Feedback & Issues
-Found a false positive, missed pattern, or bug? Open an issue in this repository with the CWE ID and a minimal code snippet.  
+## Privacy & Distribution Note
+
+The core analysis engine is distributed as compiled Cython binary wheels on PyPI for IP protection. Scanning runs strictly offline on your local machine or CI runner, so your source code never leaves your environment.
+
+## Feedback & Issues
+
+Found a false positive, missed pattern, or bug? Open an issue in this repository with the CWE ID and a minimal code snippet.
