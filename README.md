@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
 - **Opt-In Local CVE Sync:** Run `timecs update-db` whenever you want to refresh the local offline PyPI OSV advisory cache (~1.7 MB).
 - **CI-Ready Outputs:** Supports terminal tables, JSON, CycloneDX SBOM, and native OASIS SARIF 2.1.0 for the GitHub Security tab.
 
-## What's New in v5.2.2
+## What's New in v5.2.3
 
 - **Class-State Taint Tracking (`CWE-89`):** Resolves `self.<method>()` and `cls.<method>()` calls and aligns bound receiver parameters so tainted object state flowing across helper methods is caught accurately.
 - **Stricter Path Traversal Checks (`CWE-22`):** Supports multi-argument `pathlib.Path()` resolution and enforces trailing directory separators on `startswith` prefix guards (including `str()` and `os.fspath()` wrappers) to catch sibling-directory bypasses.
@@ -30,7 +30,7 @@ Export SARIF or JSON output:Bashtimecs scan . --format sarif --output results.sa
 timecs scan . --format json --output results.json
 Read the built-in CLI guide anytime in your terminal:Bashtimecs guide
 Full documentation and flags: INSTRUCTIONS_OF_TIMECS.mdGitHub Action SetupAdd this to your .github/workflows/security.yml:- uses: actions/checkout@v4
-- uses: kushigaur3103-svg/timecs-action@v5.2.2
+- uses: kushigaur3103-svg/timecs-action@v5.2.3
   with:
     path: .
 Real-World Proof & Low NoiseEasyMLOps (zhulei227/EasyMLOps): Detected a hardcoded API key (CWE-798) and an unparameterized SQL query (CWE-89). Both findings were confirmed by the maintainer and fixed in v0.2.21.False-Positive Hardening: Continuously benchmarked against major open-source Python repos (starlette, pydantic, werkzeug, urllib3, pip, ansible) to keep noise low in real codebases.Privacy & Distribution NoteThe core analysis engine is distributed as compiled Cython binary wheels on PyPI for IP protection. Scanning runs strictly offline on your local machine or CI runner, so your source code never leaves your environment.Feedback & IssuesFound a false positive, missed pattern, or bug? Open an issue in this repository with the CWE ID and a minimal code snippet.
