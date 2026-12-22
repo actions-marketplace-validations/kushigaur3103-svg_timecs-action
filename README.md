@@ -9,7 +9,6 @@ https://github.com/user-attachments/assets/e205c5ac-c443-4ded-8bf0-2b7794ca1c0c
 
 Offline, zero-config Python security scanner combining **Python SAST**, **Cross-File Taint Analysis**, **Secrets Detection**, **Reachable SCA**, and **Container/IaC checks** in a single CLI.
 
-https://github.com/user-attachments/assets/91d708d5-1300-441a-8aac-7283fb6f2d4c
 
 - **Offline & Fast:** `timecs scan` runs strictly locally with no cloud uploads, no telemetry, and no external API calls. You can verify it with your internet turned off.
 - **Cross-File Taint Tracking:** Traces untrusted inputs across functions, class methods, modules, and frameworks (FastAPI, Django, Flask) with step-by-step proof paths.
