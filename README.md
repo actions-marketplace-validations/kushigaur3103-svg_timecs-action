@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/e205c5ac-c443-4ded-8bf0-2b7794ca1c0c
+
 # TimeCodeSecurity (`timecs`)
 
 Offline, zero-config Python security scanner combining **Python SAST**, **Cross-File Taint Analysis**, **Secrets Detection**, **Reachable SCA**, and **Container/IaC checks** in a single CLI.
